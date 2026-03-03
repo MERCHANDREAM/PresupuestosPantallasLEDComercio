@@ -1,0 +1,3308 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Merchandream | Pantallas LED Publicitables</title>
+    <meta name="description"
+        content="Soluciones LED profesionales para cada espacio del Merchandream. Tecnología enrollable, instalación profesional y mantenimiento garantizado.">
+    <link rel="icon" type="image/x-icon" href="./assets/favicon.ico">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --club-primary: #1e3a8a;
+            --club-secondary: #065f46;
+            --club-accent: #dbeafe;
+            --crystal-primary: #0f172a;
+            --crystal-accent: #3b82f6;
+            --crystal-glow: #60a5fa;
+
+            /* Colores naturales para secciones */
+            --piscina-color: #0ea5e9;
+            --gimnasio-color: #ef4444;
+            --escalera-color: #8b5cf6;
+            --vestuario-color: #10b981;
+            --hall-color: #f59e0b;
+            --letras-color: #6366f1;
+            --moviles-color: #ec4899;
+            --crystal-color: #3b82f6;
+            --escalera-horarios-color: #8b5cf6;
+            --escalera-salida-color: #3b82f6;
+        }
+
+        /* Botón Ver más especificaciones mejorado */
+        .specs-btn {
+            background: linear-gradient(135deg, var(--club-primary), #1e40af);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.75rem;
+            font-weight: 600;
+            font-size: 0.95rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(30, 58, 138, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .specs-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.6s;
+        }
+
+        .specs-btn:hover {
+            background: linear-gradient(135deg, #1e40af, #1e3a8a);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(30, 58, 138, 0.3);
+        }
+
+        .specs-btn:hover::before {
+            left: 100%;
+        }
+
+        .specs-btn:active {
+            transform: translateY(0);
+        }
+
+        /* Modal para especificaciones técnicas */
+        .specs-modal {
+            display: none;
+            position: fixed;
+            z-index: 2001;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(15, 23, 42, 0.98);
+            backdrop-filter: blur(8px);
+        }
+
+        .specs-modal-content {
+            background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+            margin: 5vh auto;
+            padding: 0;
+            border-radius: 1.5rem;
+            width: 90%;
+            max-width: 1000px;
+            max-height: 90vh;
+            overflow: hidden;
+            position: relative;
+            animation: fadeIn 0.4s ease-out;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .specs-modal-header {
+            background: linear-gradient(135deg, var(--club-primary), #1e40af);
+            padding: 1.5rem 2rem;
+            color: white;
+            border-radius: 1.5rem 1.5rem 0 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .specs-modal-title {
+            font-size: 1.5rem;
+            font-weight: 800;
+            margin: 0;
+            color: white;
+        }
+
+        .specs-modal-close {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: none;
+            width: 2.5rem;
+            height: 2.5rem;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 1.25rem;
+            transition: all 0.3s ease;
+        }
+
+        .specs-modal-close:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: rotate(90deg);
+        }
+
+        .specs-modal-body {
+            padding: 2rem;
+            max-height: calc(90vh - 80px);
+            overflow-y: auto;
+        }
+
+        .specs-table-modal {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin: 1.5rem 0;
+            font-size: 0.95rem;
+            border-radius: 0.75rem;
+            overflow: hidden;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        .specs-table-modal th {
+            background: linear-gradient(135deg, #475569, #64748b);
+            color: white;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 0.5px;
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 2px solid #334155;
+        }
+
+        .specs-table-modal td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .specs-table-modal tr:nth-child(even) {
+            background-color: #f8fafc;
+        }
+
+        .specs-table-modal tr:hover {
+            background-color: #f1f5f9;
+        }
+
+        .specs-table-modal td:first-child {
+            font-weight: 600;
+            color: #334155;
+            width: 45%;
+            border-right: 1px solid #e2e8f0;
+        }
+
+        .specs-table-modal td:last-child {
+            color: #475569;
+            font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+        }
+
+        @media (max-width: 768px) {
+            .specs-modal-content {
+                margin: 2vh auto;
+                width: 95%;
+                border-radius: 1rem;
+            }
+
+            .specs-modal-header {
+                padding: 1rem 1.5rem;
+            }
+
+            .specs-modal-title {
+                font-size: 1.25rem;
+            }
+
+            .specs-modal-body {
+                padding: 1.5rem;
+            }
+
+            .specs-table-modal th,
+            .specs-table-modal td {
+                padding: 0.75rem 0.5rem;
+                font-size: 0.85rem;
+            }
+        }
+
+        .bg-club-primary {
+            background-color: var(--club-primary);
+        }
+
+        .bg-club-secondary {
+            background-color: var(--club-secondary);
+        }
+
+        .text-club-primary {
+            color: var(--club-primary);
+        }
+
+        .text-club-secondary {
+            color: var(--club-secondary);
+        }
+
+        .text-crystal-primary {
+            color: var(--crystal-primary);
+        }
+
+        .bg-crystal-primary {
+            background-color: var(--crystal-primary);
+        }
+
+        .bg-crystal-accent {
+            background-color: var(--crystal-accent);
+        }
+
+        /* Fondo de agua animado más sutil */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background:
+                linear-gradient(45deg, rgba(14, 165, 233, 0.08) 25%, transparent 25%, transparent 75%, rgba(14, 165, 233, 0.08) 75%),
+                linear-gradient(-45deg, rgba(56, 189, 248, 0.08) 25%, transparent 25%, transparent 75%, rgba(56, 189, 248, 0.08) 75%);
+            background-size: 80px 80px;
+            opacity: 0.6;
+            z-index: -1;
+            animation: waterFlow 30s linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes waterFlow {
+            0% {
+                background-position: 0 0, 40px 40px;
+            }
+
+            100% {
+                background-position: 80px 80px, 120px 120px;
+            }
+        }
+
+        /* Efecto de reflejo de agua en el fondo */
+        body::after {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(0deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.1) 50%, rgba(255, 255, 255, 0) 100%);
+            opacity: 0.3;
+            z-index: -1;
+            animation: waterReflection 10s ease-in-out infinite alternate;
+            pointer-events: none;
+        }
+
+        @keyframes waterReflection {
+            0% {
+                transform: translateY(0px);
+            }
+
+            100% {
+                transform: translateY(20px);
+            }
+        }
+
+        /* Colores específicos para cada sección */
+        .section-piscina {
+            border-left: 6px solid var(--piscina-color);
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+        }
+
+        .text-piscina {
+            color: var(--piscina-color);
+        }
+
+        .btn-piscina {
+            background-color: var(--piscina-color);
+        }
+
+        .btn-piscina:hover {
+            background-color: #0284c7;
+        }
+
+        .section-gimnasio {
+            border-left: 6px solid var(--gimnasio-color);
+            background: linear-gradient(135deg, #fef2f2 0%, #fee2e2 100%);
+        }
+
+        .text-gimnasio {
+            color: var(--gimnasio-color);
+        }
+
+        .btn-gimnasio {
+            background-color: var(--gimnasio-color);
+        }
+
+        .btn-gimnasio:hover {
+            background-color: #dc2626;
+        }
+
+        .section-escalera {
+            border-left: 6px solid var(--escalera-color);
+            background: linear-gradient(135deg, #f5f3ff 0%, #ede9fe 100%);
+        }
+
+        .text-escalera {
+            color: var(--escalera-color);
+        }
+
+        .btn-escalera {
+            background-color: var(--escalera-color);
+        }
+
+        .btn-escalera:hover {
+            background-color: #7c3aed;
+        }
+
+        .section-vestuario {
+            border-left: 6px solid var(--vestuario-color);
+            background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
+        }
+
+        .text-vestuario {
+            color: var(--vestuario-color);
+        }
+
+        .btn-vestuario {
+            background-color: var(--vestuario-color);
+        }
+
+        .btn-vestuario:hover {
+            background-color: #059669;
+        }
+
+        .section-hall {
+            border-left: 6px solid var(--hall-color);
+            background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+        }
+
+        .text-hall {
+            color: var(--hall-color);
+        }
+
+        .btn-hall {
+            background-color: var(--hall-color);
+        }
+
+        .btn-hall:hover {
+            background-color: #d97706;
+        }
+
+        .section-letras {
+            border-left: 6px solid var(--letras-color);
+            background: linear-gradient(135deg, #eef2ff 0%, #e0e7ff 100%);
+        }
+
+        .text-letras {
+            color: var(--letras-color);
+        }
+
+        .btn-letras {
+            background-color: var(--letras-color);
+        }
+
+        .btn-letras:hover {
+            background-color: #4f46e5;
+        }
+
+        .section-moviles {
+            border-left: 6px solid var(--moviles-color);
+            background: linear-gradient(135deg, #fdf2f8 0%, #fce7f3 100%);
+        }
+
+        .text-moviles {
+            color: var(--moviles-color);
+        }
+
+        .btn-moviles {
+            background-color: var(--moviles-color);
+        }
+
+        .btn-moviles:hover {
+            background-color: #db2777;
+        }
+
+        .section-crystalblink {
+            border-left: 6px solid var(--crystal-color);
+            background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+        }
+
+        .text-crystalblink {
+            color: var(--crystal-color);
+        }
+
+        .btn-crystalblink {
+            background-color: var(--crystal-color);
+        }
+
+        .btn-crystalblink:hover {
+            background-color: #2563eb;
+        }
+
+        /* Números de sección con colores */
+        .section-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            font-weight: bold;
+            margin-right: 12px;
+            color: white;
+            font-size: 14px;
+        }
+
+        .section-number.piscina {
+            background-color: var(--piscina-color);
+        }
+
+        .section-number.gimnasio {
+            background-color: var(--gimnasio-color);
+        }
+
+        .section-number.escalera {
+            background-color: var(--escalera-color);
+        }
+
+        .section-number.vestuario {
+            background-color: var(--vestuario-color);
+        }
+
+        .section-number.hall {
+            background-color: var(--hall-color);
+        }
+
+        .section-number.letras {
+            background-color: var(--letras-color);
+        }
+
+        .section-number.moviles {
+            background-color: var(--moviles-color);
+        }
+
+        .section-number.crystalblink {
+            background-color: var(--crystal-color);
+        }
+
+        /* Subsecciones con colores más suaves */
+        .subsection-card {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 1rem;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border: 1px solid rgba(229, 231, 235, 0.8);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .subsection-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: currentColor;
+            opacity: 0.2;
+        }
+
+        .subsection-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.08);
+        }
+
+        /* Botones de galería en subsecciones */
+        .gallery-btn-subsection {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            transition: all 0.3s ease;
+            color: white;
+            margin-top: 16px;
+            width: 100%;
+        }
+
+        /* Modal y Carrusel (mantener igual) */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content {
+            background-color: #f8fafc;
+            margin: 2vh auto;
+            padding: 2rem;
+            border-radius: 2rem;
+            width: 96%;
+            max-width: 1400px;
+            max-height: 96vh;
+            overflow-y: auto;
+            position: relative;
+            animation: fadeIn 0.4s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .btn-close-xl {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            z-index: 50;
+            background: white;
+            color: #0f172a;
+            width: 3.5rem;
+            height: 3.5rem;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: 1px solid #e2e8f0;
+        }
+
+        .btn-close-xl:hover {
+            background: #ef4444;
+            color: white;
+            transform: rotate(90deg) scale(1.1);
+        }
+
+        /* Carrusel */
+        .carousel-container {
+            position: relative;
+            width: 100%;
+            margin: 2rem 0;
+        }
+
+        .carousel-track {
+            display: flex;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            scroll-behavior: smooth;
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+            gap: 0;
+            border-radius: 1.5rem;
+            background: #000;
+        }
+
+        .carousel-track::-webkit-scrollbar {
+            display: none;
+        }
+
+        .carousel-slide {
+            flex: 0 0 100%;
+            scroll-snap-align: start;
+            position: relative;
+        }
+
+        .carousel-slide img {
+            width: 100%;
+            height: 60vh;
+            object-fit: contain;
+            background: #000;
+            display: block;
+        }
+
+        .carousel-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255, 255, 255, 0.9);
+            border: none;
+            width: 3.5rem;
+            height: 3.5rem;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 10;
+            transition: all 0.3s ease;
+            opacity: 1;
+            visibility: visible;
+            font-size: 1.25rem;
+        }
+
+        .carousel-nav:hover {
+            background: var(--club-primary);
+            color: white;
+        }
+
+        .carousel-nav.hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .carousel-nav.prev {
+            left: 1.5rem;
+        }
+
+        .carousel-nav.next {
+            right: 1.5rem;
+        }
+
+        /* Videos en modal - LADO A LADO */
+        .videos-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .video-wrapper {
+            position: relative;
+            border-radius: 1rem;
+            overflow: hidden;
+            background: #000;
+        }
+
+        .modal-video {
+            width: 100%;
+            height: 50vh;
+            object-fit: contain;
+            display: block;
+        }
+
+        .video-caption {
+            position: absolute;
+            bottom: 15px;
+            left: 15px;
+            background: rgba(59, 130, 246, 0.9);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            z-index: 10;
+        }
+
+        /* Secciones */
+        .section-card {
+            border-radius: 1.5rem;
+            padding: 2.5rem;
+            margin-bottom: 3rem;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(229, 231, 235, 0.6);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .section-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            opacity: 0.1;
+            transform: translate(30%, -30%);
+        }
+
+        .section-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Tablas expandibles */
+        .table-container {
+            overflow: hidden;
+            transition: max-height 0.5s ease-out;
+            max-height: 500px;
+        }
+
+        .table-container {
+            overflow: hidden;
+            transition: max-height 0.5s ease-out;
+            max-height: 500px;
+        }
+
+        .table-container:not(.collapsed) {
+            overflow-y: auto;
+            max-height: 600px;
+            /* Aumentado para mostrar más filas */
+            border: 1px solid #e2e8f0;
+            border-radius: 0.5rem;
+            margin-top: 0.5rem;
+        }
+
+        .table-container .specs-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 0;
+            /* Eliminamos el margen superior/inferior */
+            font-size: 0.9rem;
+        }
+
+        .table-container .specs-table th,
+        .table-container .specs-table td {
+            padding: 0.75rem 1rem;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .table-container .specs-table th {
+            background-color: var(--club-primary);
+            color: white;
+            font-weight: bold;
+            text-transform: uppercase;
+            font-size: 0.875rem;
+            letter-spacing: 0.05em;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .table-container .specs-table tr:nth-child(even) {
+            background-color: #f8fafc;
+        }
+
+        .table-container .specs-table tr:hover {
+            background-color: #f1f5f9;
+        }
+
+        /* Para asegurar que la última fila tenga borde completo */
+        .table-container .specs-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* Scroll personalizado para table-container */
+        .table-container:not(.collapsed)::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .table-container:not(.collapsed)::-webkit-scrollbar-track {
+            background: #f1f5f9;
+            border-radius: 4px;
+        }
+
+        .table-container:not(.collapsed)::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+
+        .table-container:not(.collapsed)::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+
+        .toggle-table-btn {
+            background: #f1f5f9;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin: 1rem 0;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .toggle-table-btn:hover {
+            background: #e2e8f0;
+        }
+
+        .toggle-table-btn i {
+            transition: transform 0.3s ease;
+        }
+
+        .toggle-table-btn.collapsed i {
+            transform: rotate(180deg);
+        }
+
+        /* Especificaciones técnicas */
+        .specs-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+            font-size: 0.9rem;
+        }
+
+        .specs-table th,
+        .specs-table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .specs-table th {
+            background-color: var(--club-primary);
+            color: white;
+            font-weight: bold;
+            text-transform: uppercase;
+            font-size: 0.875rem;
+            letter-spacing: 0.05em;
+        }
+
+        .specs-table tr:nth-child(even) {
+            background-color: #f8fafc;
+        }
+
+        .specs-table tr:hover {
+            background-color: #f1f5f9;
+        }
+
+        /* Precios destacados */
+        .price-tag {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--club-secondary), #047857);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.75rem;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin: 1rem 0;
+            box-shadow: 0 4px 15px rgba(6, 95, 70, 0.2);
+        }
+
+        /* Estilos CrystalBlink */
+        .crystalblink-section {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: white;
+            border-radius: 1.5rem;
+            overflow: hidden;
+            margin-bottom: 2rem;
+        }
+
+        .crystalblink-content {
+            padding: 2.5rem;
+        }
+
+        .smart-glass-panel {
+            width: 100%;
+            height: 400px;
+            border-radius: 1rem;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(0px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            overflow: hidden;
+            margin: 2rem auto;
+            max-width: 600px;
+        }
+
+        .smart-glass-panel.active {
+            background: #0f172a;
+            border-color: #334155;
+        }
+
+        .smart-glass-panel .glass-reflection {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(120deg, rgba(255, 255, 255, 0) 30%, rgba(255, 255, 255, 0.4) 50%, rgba(255, 255, 255, 0) 70%);
+            opacity: 0.5;
+            z-index: 1;
+        }
+
+        .glass-content {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 2;
+        }
+
+        .projected-logo {
+            position: absolute;
+            font-size: 3rem;
+            font-weight: 900;
+            color: rgba(255, 255, 255, 0.9);
+            text-align: center;
+            opacity: 0;
+            transform: scale(0.9);
+            transition: all 0.5s ease;
+            text-shadow: 0 0 30px rgba(59, 130, 246, 0.8);
+            letter-spacing: 4px;
+        }
+
+        .smart-glass-panel.active.logo-visible .projected-logo {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .inactive-logo {
+            position: absolute;
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #94a3b8;
+            text-align: center;
+            opacity: 1;
+            transform: scale(1);
+            transition: all 0.5s ease;
+            letter-spacing: 1px;
+            line-height: 1.2;
+        }
+
+        .inactive-logo .small-text {
+            font-size: 1.2rem;
+            font-weight: 400;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            display: block;
+            margin-top: 5px;
+        }
+
+        .smart-glass-panel.active .inactive-logo {
+            opacity: 0;
+            transform: scale(1.1);
+            filter: blur(10px);
+        }
+
+        .status-pill {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(0, 0, 0, 0.5);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            backdrop-filter: blur(4px);
+            z-index: 10;
+        }
+
+        /* Carrusel CrystalBlink */
+        .crystal-carousel {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .display-window {
+            width: 300px;
+            height: 200px;
+            border-radius: 12px;
+            position: relative;
+            border: 4px solid #e2e8f0;
+            transition: background 0.5s ease;
+        }
+
+        .display-window.transparente {
+            background: #eff6ff;
+        }
+
+        .display-window.oscuro {
+            background: #1e293b;
+        }
+
+        .display-window.logo {
+            background: #0f172a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .display-window.logo::after {
+            content: 'LOGO';
+            color: white;
+            font-weight: bold;
+            font-size: 2rem;
+            text-shadow: 0 0 10px var(--crystal-accent);
+        }
+
+        .crystal-dot {
+            height: 10px;
+            width: 10px;
+            background-color: #cbd5e1;
+            border-radius: 50%;
+            display: inline-block;
+            margin: 0 5px;
+            cursor: pointer;
+        }
+
+        .crystal-dot.active {
+            background-color: var(--crystal-accent);
+            transform: scale(1.2);
+        }
+
+        /* Navbar con contacto */
+        .contact-nav {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-left: auto;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #4b5563;
+            font-size: 13px;
+            text-decoration: none;
+            transition: color 0.2s;
+            white-space: nowrap;
+        }
+
+        .contact-item:hover {
+            color: var(--club-primary);
+        }
+
+        .contact-icon {
+            color: var(--club-primary);
+            font-size: 14px;
+        }
+
+        .divider {
+            height: 24px;
+            width: 1px;
+            background-color: #e5e7eb;
+        }
+
+        /* Mobile menu */
+        .mobile-menu {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: white;
+            z-index: 110;
+            display: none;
+            flex-direction: column;
+            overflow-y: auto;
+        }
+
+        .mobile-menu.active {
+            display: flex;
+        }
+
+        @media (max-width: 768px) {
+            .carousel-slide img {
+                height: 40vh;
+            }
+
+            .videos-container {
+                grid-template-columns: 1fr;
+            }
+
+            .modal-video {
+                height: 30vh;
+            }
+
+            .modal-content {
+                padding: 1.5rem;
+                margin: 1vh auto;
+                border-radius: 1.5rem;
+            }
+
+            .section-card {
+                padding: 1.5rem;
+            }
+
+            .carousel-nav {
+                width: 3rem;
+                height: 3rem;
+                font-size: 1rem;
+            }
+
+            .subsection-card {
+                padding: 1rem;
+            }
+
+            .smart-glass-panel {
+                height: 300px;
+            }
+
+            .crystal-carousel {
+                flex-direction: column;
+            }
+
+            .contact-nav {
+                display: none;
+            }
+        }
+
+        /* Sección 3: Escalera Horarios */
+        .section-escalera-horarios {
+            border-left: 6px solid var(--escalera-horarios-color);
+            background: linear-gradient(135deg, #f5f3ff 0%, #ede9fe 100%);
+        }
+
+        .text-escalera-horarios {
+            color: var(--escalera-horarios-color);
+        }
+
+        .btn-escalera-horarios {
+            background-color: var(--escalera-horarios-color);
+        }
+
+        .btn-escalera-horarios:hover {
+            background-color: #7c3aed;
+        }
+
+        /* Sección 4: Escalera Salida */
+        .section-escalera-salida {
+            border-left: 6px solid var(--escalera-salida-color);
+            background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+        }
+
+        .text-escalera-salida {
+            color: var(--escalera-salida-color);
+        }
+
+        .btn-escalera-salida {
+            background-color: var(--escalera-salida-color);
+        }
+
+        .btn-escalera-salida:hover {
+            background-color: #2563eb;
+        }
+
+        /* Números de sección para escalera */
+        .section-number.escalera-horarios {
+            background-color: var(--escalera-horarios-color);
+        }
+
+        .section-number.escalera-salida {
+            background-color: var(--escalera-salida-color);
+        }
+
+        /* Botones de galería para secciones sin subsecciones */
+        .gallery-btn-section {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            padding: 16px 32px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 16px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            color: white;
+            margin-top: 24px;
+            width: 100%;
+            max-width: 400px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+
+        .gallery-btn-section:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+    </style>
+</head>
+
+<body class="font-sans text-slate-900 leading-normal">
+    <!-- Navigation -->
+    <nav class="fixed w-full z-[100] bg-white border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 h-16 flex justify-between items-center">
+            <div class="flex items-center shrink-0 header-collaboration">
+<img src="./assets/Dibujo01-NoBAK.png" alt="MERCHANDREAM" class="merchandream-logo h-8">
+            </div>
+
+            <!-- Desktop Menu -->
+            <div
+                class="hidden xl:flex items-center space-x-4 text-xs font-bold uppercase tracking-widest text-slate-600">
+                <a href="#piscina" class="hover:text-club-primary transition-colors px-3">Piscina</a>
+                <a href="#gimnasio" class="hover:text-club-primary transition-colors px-3">Gimnasio</a>
+                <a href="#vestuario-masculino" class="hover:text-club-primary transition-colors px-3">Vestuario M</a>
+                <a href="#vestuario-femenino" class="hover:text-club-primary transition-colors px-3">Vestuario F</a>
+                <a href="#hall-entrada" class="hover:text-club-primary transition-colors px-3">Hall de Entrada</a>
+                <a href="#pantallas-moviles" class="hover:text-club-primary transition-colors px-3">Pantallas
+                    Móviles</a>
+            </div>
+
+            <!-- Contacto en Navbar -->
+            <div class="hidden xl:flex contact-nav">
+                <a href="mailto:direccion.general@merchandream.es" class="contact-item">
+                    <i class="fas fa-envelope contact-icon"></i>
+                    <span class="__cf_email__" data-cfemail="60040912050303090f0e4e07050e0512010c200d05120308010e041205010d4e0513">direccion.general@merchandream.es</span>
+                </a>
+                <div class="divider"></div>
+                <a href="tel:+34605195744" class="contact-item">
+                    <i class="fas fa-phone contact-icon"></i>
+                    +34 605 195 744
+                </a>
+            </div>
+
+            <button id="mobile-menu-open" class="xl:hidden text-slate-900 text-2xl p-2">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="mobile-menu">
+        <div class="h-16 flex justify-between items-center px-4 border-b border-slate-100">
+            <div class="flex items-center gap-4">
+<img src="./assets/Dibujo01-NoBAK.png" alt="MERCHANDREAM" class="h-8">
+            </div>
+            <button id="mobile-menu-close" class="text-slate-900 text-4xl p-2">&times;</button>
+        </div>
+
+        <div class="flex-1 overflow-y-auto p-6">
+            <nav class="space-y-4">
+                <a href="#piscina"
+                    class="mobile-link block py-3 text-lg font-bold text-slate-800 border-b border-slate-100">Piscina</a>
+                <a href="#gimnasio"
+                    class="mobile-link block py-3 text-lg font-bold text-slate-800 border-b border-slate-100">Gimnasio</a>
+                <a href="#vestuario-masculino"
+                    class="mobile-link block py-3 text-lg font-bold text-slate-800 border-b border-slate-100">Vestuario
+                    Masculino</a>
+                <a href="#vestuario-femenino"
+                    class="mobile-link block py-3 text-lg font-bold text-slate-800 border-b border-slate-100">Vestuario
+                    Femenino</a>
+                <a href="#hall-entrada"
+                    class="mobile-link block py-3 text-lg font-bold text-slate-800 border-b border-slate-100">Hall de
+                    Entrada</a>
+                <a href="#pantallas-moviles"
+                    class="mobile-link block py-3 text-lg font-bold text-slate-800 border-b border-slate-100">Pantallas
+                    Móviles</a>
+            </nav>
+
+            <!-- Contacto en menú móvil -->
+            <div class="mt-8 pt-8 border-t border-slate-200">
+                <div class="space-y-4">
+                    <a href="/cdn-cgi/l/email-protection#98fcf1eafdfbfbf1f7f6b6fffdf6fdeaf9f4d8f5fdeafbf0f9f6fceafdf9f5b6fdeb" class="flex items-center gap-3 text-slate-700">
+                        <i class="fas fa-envelope text-club-primary"></i>
+                        <span class="text-sm"><span class="__cf_email__" data-cfemail="30545942555353595f5e1e57555e5542515c705d55425358515e544255515d1e5543">direccion.general@merchandream.es</span></span>
+                    </a>
+                    <a href="tel:+34605195744" class="flex items-center gap-3 text-slate-700">
+                        <i class="fas fa-phone text-club-primary"></i>
+                        <span class="text-sm">+34 605 195 744</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <header class="pt-32 pb-16 px-4 bg-gradient-to-b from-white to-slate-50/80">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center max-w-4xl mx-auto">
+                <div class="flex items-center justify-center mb-6">
+                    <img src="./assets/Dibujo01-NoBAK.png" alt="MERCHANDREAM" class="h-16">
+                </div>
+                <h1 class="text-5xl lg:text-6xl font-black mb-6 leading-tight text-slate-900">
+                    Pantallas LED <span class="text-club-primary">Publicitables</span><br>
+                    <span class="text-4xl lg:text-5xl text-slate-700">Soluciones Profesionales para Cada Espacio</span>
+                </h1>
+                <p class="text-xl text-slate-600 mb-10 max-w-3xl mx-auto">
+                    Tecnología LED de última generación para las necesidades del Merchandream.
+                    Instalación profesional, mantenimiento garantizado y máximo impacto visual.
+                </p>
+                <div class="flex flex-wrap justify-center gap-4">
+                    <div class="flex items-center bg-white p-4 rounded-2xl shadow-sm border border-slate-100">
+                        <i class="fas fa-swimming-pool text-club-primary text-2xl mr-4"></i>
+                        <div>
+                            <span class="block font-bold">10 zonas específicas</span>
+                            <span class="text-xs text-slate-400">Soluciones personalizadas</span>
+                        </div>
+                    </div>
+                    <div class="flex items-center bg-white p-4 rounded-2xl shadow-sm border border-slate-100">
+                        <i class="fas fa-shield-alt text-club-primary text-2xl mr-4"></i>
+                        <div>
+                            <span class="block font-bold">Protección IP</span>
+                            <span class="text-xs text-slate-400">Resistencia a humedad y clima</span>
+                        </div>
+                    </div>
+                    <div class="flex items-center bg-white p-4 rounded-2xl shadow-sm border border-slate-100">
+                        <i class="fas fa-tools text-club-primary text-2xl mr-4"></i>
+                        <div>
+                            <span class="block font-bold">Instalación Incluida</span>
+                            <span class="text-xs text-slate-400">Profesional y garantizada</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-4 py-8" id="sections-container">
+        <!-- Sección 1: PISCINA -->
+        <section id="piscina" class="section-card scroll-mt-24 section-piscina">
+            <div class="flex items-center mb-6">
+                <span class="section-number piscina">01</span>
+                <h2 class="text-3xl font-black text-slate-900">Pantallas LED Piscina</h2>
+            </div>
+            <p class="text-lg text-slate-600 mb-8">
+
+            </p>
+
+            <!-- Subsección 1: Pantalla entre Columnas -->
+            <div class="subsection-card" style="color: var(--piscina-color);">
+                <h3 class="text-xl font-bold text-piscina mb-4">Pantalla sobre Columnas</h3>
+                <p class="text-slate-600 mb-4"><strong>Modelo:</strong> INDOOR X P2.6 SMD LED DISPLAY</p>
+
+                <button class="toggle-table-btn" onclick="toggleTable('piscina1')">
+                    <i class="fas fa-chevron-down"></i>
+                    <span>Ver especificaciones técnicas</span>
+                </button>
+
+                <div id="piscina1" class="table-container">
+                    <table class="specs-table">
+                        <thead>
+                            <tr>
+                                <th>Característica</th>
+                                <th>Especificación</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Pixel Pitch</td>
+                                <td>2.6</td>
+                            </tr>
+                            <tr>
+                                <td>IC driver</td>
+                                <td>3840Hz</td>
+                            </tr>
+                            <tr>
+                                <td>Cabinet size</td>
+                                <td>500mm*500mm</td>
+                            </tr>
+                            <tr>
+                                <td>Module size</td>
+                                <td>250mm*250mm</td>
+                            </tr>
+                            <tr>
+                                <td>Driver mode</td>
+                                <td>1/32 scan</td>
+                            </tr>
+                            <tr>
+                                <td>Peso pieza</td>
+                                <td>0,35 kg</td>
+                            </tr>
+                            <tr>
+                                <td>Color Configuration</td>
+                                <td>1R1G1B</td>
+                            </tr>
+                            <tr>
+                                <td>Resolución largo*alto</td>
+                                <td>11538/385</td>
+                            </tr>
+                            <tr>
+                                <td>Total Screen resolution</td>
+                                <td>4437870</td>
+                            </tr>
+                            <tr>
+                                <td>Cantidad de módulos</td>
+                                <td>240</td>
+                            </tr>
+                            <tr>
+                                <td>Cantidad de cabinas</td>
+                                <td>60</td>
+                            </tr>
+                            <tr>
+                                <td>Tamaño largo*alto</td>
+                                <td>30000/1000mm</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="mt-6">
+                    <span class="price-tag">Solicitar presupuesto</span>
+                    <button class="specs-btn" onclick="openSpecsFromButton(this)">
+                        <i class="fas fa-info-circle mr-2"></i>Ver más especificaciones
+                    </button>
+                </div>
+
+                <!-- Botón GALERÍA en cada subsección -->
+                <button onclick="openGallery('piscina-columnas')" class="gallery-btn-subsection btn-piscina">
+                    <i class="fas fa-images"></i> Ver Galería Completa
+                </button>
+            </div>
+
+        </section>
+
+        <!-- Sección 2: GIMNASIO -->
+        <section id="gimnasio" class="section-card scroll-mt-24 section-gimnasio">
+            <div class="flex items-center mb-6">
+                <span class="section-number gimnasio">02</span>
+                <h2 class="text-3xl font-black text-slate-900">Pantallas LED Gimnasio</h2>
+            </div>
+            <p class="text-lg text-slate-600 mb-8">
+            </p>
+
+            <!-- Subsecciones para Room 1, 2, 3 -->
+            <div class="space-y-6">
+                <div class="subsection-card" style="color: var(--gimnasio-color);">
+                    <h3 class="text-xl font-bold text-gimnasio mb-4">Room 1 - Pantalla A</h3>
+                    <p class="text-slate-600 mb-4"><strong>Modelo:</strong> INDOOR X P2.6 SMD LED DISPLAY</p>
+
+                    <button class="toggle-table-btn" onclick="toggleTable('gimnasio-room1a-table')">
+                        <i class="fas fa-chevron-down"></i>
+                        <span>Ver especificaciones técnicas</span>
+                    </button>
+
+                    <div id="gimnasio-room1a-table" class="table-container">
+                        <table class="specs-table">
+                            <thead>
+                                <tr>
+                                    <th>Característica</th>
+                                    <th>Especificación</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>LED TYPE</td>
+                                    <td>SMD X2.60</td>
+                                </tr>
+                                <tr>
+                                    <td>Pixel Pitch</td>
+                                    <td>2.6</td>
+                                </tr>
+                                <tr>
+                                    <td>IC driver</td>
+                                    <td>3840Hz</td>
+                                </tr>
+                                <tr>
+                                    <td>Cabinet size</td>
+                                    <td>500mm*500mm</td>
+                                </tr>
+                                <tr>
+                                    <td>Module size</td>
+                                    <td>250mm*250mm</td>
+                                </tr>
+                                <tr>
+                                    <td>Driver mode</td>
+                                    <td>1/32 scan</td>
+                                </tr>
+                                <tr>
+                                    <td>Peso pieza</td>
+                                    <td>0,35 kg</td>
+                                </tr>
+                                <tr>
+                                    <td>Color Configuration</td>
+                                    <td>1R1G1B</td>
+                                </tr>
+                                <tr>
+                                    <td>Tamaño largo*alto</td>
+                                    <td>15000mm/1500mm</td>
+                                </tr>
+                                <tr>
+                                    <td>Resolución largo*alto</td>
+                                    <td>5769/577</td>
+                                </tr>
+                                <tr>
+                                    <td>Total Screen resolution</td>
+                                    <td>3328402</td>
+                                </tr>
+                                <tr>
+                                    <td>Cantidad de módulos</td>
+                                    <td>360 pcs</td>
+                                </tr>
+                                <tr>
+                                    <td>Cantidad de cabinas</td>
+                                    <td>90 piezas</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="mt-6">
+                        <span class="price-tag">Solicitar presupuesto</span>
+                        <button class="specs-btn" onclick="openSpecsFromButton(this)">
+                            <i class="fas fa-info-circle mr-2"></i>Ver más especificaciones
+                        </button>
+                    </div>
+
+                    <!-- Botón GALERÍA en cada subsección -->
+                    <button onclick="openGallery('gimnasio-room1-a')" class="gallery-btn-subsection btn-gimnasio">
+                        <i class="fas fa-images"></i> Ver Galería Completa
+                    </button>
+                </div>
+
+                <div class="subsection-card" style="color: var(--gimnasio-color);">
+                    <h3 class="text-xl font-bold text-gimnasio mb-4">Room 1 - Pantalla B</h3>
+                    <p class="text-slate-600 mb-4"><strong>Modelo:</strong> INDOOR X P2.6 SMD LED DISPLAY</p>
+
+                    <button class="toggle-table-btn" onclick="toggleTable('gimnasio-room1b-table')">
+                        <i class="fas fa-chevron-down"></i>
+                        <span>Ver especificaciones técnicas</span>
+                    </button>
+
+                    <div id="gimnasio-room1b-table" class="table-container">
+                        <table class="specs-table">
+                            <thead>
+                                <tr>
+                                    <th>Característica</th>
+                                    <th>Especificación</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>LED TYPE</td>
+                                    <td>SMD X2.60</td>
+                                </tr>
+                                <tr>
+                                    <td>Pixel Pitch</td>
+                                    <td>2.6</td>
+                                </tr>
+                                <tr>
+                                    <td>IC driver</td>
+                                    <td>3840Hz</td>
+                                </tr>
+                                <tr>
+                                    <td>Cabinet size</td>
+                                    <td>500mm*500mm</td>
+                                </tr>
+                                <tr>
+                                    <td>Module size</td>
+                                    <td>250mm*250mm</td>
+                                </tr>
+                                <tr>
+                                    <td>Driver mode</td>
+                                    <td>1/32 scan</td>
+                                </tr>
+                                <tr>
+                                    <td>Peso pieza</td>
+                                    <td>0,35 kg</td>
+                                </tr>
+                                <tr>
+                                    <td>Color Configuration</td>
+                                    <td>1R1G1B</td>
+                                </tr>
+                                <tr>
+                                    <td>Tamaño largo*alto</td>
+                                    <td>15000mm/1000mm</td>
+                                </tr>
+                                <tr>
+                                    <td>Resolución largo*alto</td>
+                                    <td>5769/385</td>
+                                </tr>
+                                <tr>
+                                    <td>Total Screen resolution</td>
+                                    <td>2218935</td>
+                                </tr>
+                                <tr>
+                                    <td>Cantidad de módulos</td>
+                                    <td>240 pcs</td>
+                                </tr>
+                                <tr>
+                                    <td>Cantidad de cabinas</td>
+                                    <td>60 piezas</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="mt-6">
+                        <span class="price-tag">Solicitar presupuesto</span>
+                        <button class="specs-btn" onclick="openSpecsFromButton(this)">
+                            <i class="fas fa-info-circle mr-2"></i>Ver más especificaciones
+                        </button>
+                    </div>
+
+                    <!-- Botón GALERÍA en cada subsección -->
+                    <button onclick="openGallery('gimnasio-room1-b')" class="gallery-btn-subsection btn-gimnasio">
+                        <i class="fas fa-images"></i> Ver Galería Completa
+                    </button>
+                </div>
+
+                <div class="subsection-card" style="color: var(--gimnasio-color);">
+                    <h3 class="text-xl font-bold text-gimnasio mb-4">Room 2 - Pantalla A (Transparente)</h3>
+                    <p class="text-slate-600 mb-4"><strong>Modelo:</strong> P6.25MM Super Film High Brightness
+                        Transparent Led Display</p>
+
+                    <button class="toggle-table-btn" onclick="toggleTable('gimnasio-room2a-table')">
+                        <i class="fas fa-chevron-down"></i>
+                        <span>Ver especificaciones técnicas</span>
+                    </button>
+
+                    <div id="gimnasio-room2a-table" class="table-container">
+                        <table class="specs-table">
+                            <thead>
+                                <tr>
+                                    <th>Característica</th>
+                                    <th>Especificación</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Pixel Pitch</td>
+                                    <td>6.25 mm</td>
+                                </tr>
+                                <tr>
+                                    <td>Pixel Density</td>
+                                    <td>25600 dots/m²</td>
+                                </tr>
+                                <tr>
+                                    <td>IC driver</td>
+                                    <td>3840Hz</td>
+                                </tr>
+                                <tr>
+                                    <td>Transparencia</td>
+                                    <td>80%</td>
+                                </tr>
+                                <tr>
+                                    <td>Driver Mode</td>
+                                    <td>Static</td>
+                                </tr>
+                                <tr>
+                                    <td>Color Configuration</td>
+                                    <td>1R1G1B</td>
+                                </tr>
+                                <tr>
+                                    <td>Peso pieza</td>
+                                    <td>0,35 kg</td>
+                                </tr>
+                                <tr>
+                                    <td>Tamaño largo*alto</td>
+                                    <td>6000 × 1000 mm</td>
+                                </tr>
+                                <tr>
+                                    <td>Resolución largo*alto</td>
+                                    <td>960 × 160 píxeles</td>
+                                </tr>
+                                <tr>
+                                    <td>Total Screen resolution</td>
+                                    <td>153.600 dots</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="mt-6">
+                        <span class="price-tag">Solicitar presupuesto</span>
+                        <button class="specs-btn" onclick="openSpecsFromButton(this)">
+                            <i class="fas fa-info-circle mr-2"></i>Ver más especificaciones
+                        </button>
+                    </div>
+
+                    <!-- Botón GALERÍA en cada subsección -->
+                    <button onclick="openGallery('gimnasio-room2-a')" class="gallery-btn-subsection btn-gimnasio">
+                        <i class="fas fa-images"></i> Ver Galería Completa
+                    </button>
+                </div>
+
+                <div class="subsection-card" style="color: var(--gimnasio-color);">
+                    <h3 class="text-xl font-bold text-gimnasio mb-4">Room 2 - Pantalla B (Esquina)</h3>
+                    <p class="text-slate-600 mb-4"><strong>Modelo:</strong> INDOOR X P2.6 SMD LED DISPLAY</p>
+                    <p class="text-sm text-slate-500 mb-2">Unimos las 2 pantallas en 1 haciendo la esquina.</p>
+
+                    <button class="toggle-table-btn" onclick="toggleTable('gimnasio-room2b-table')">
+                        <i class="fas fa-chevron-down"></i>
+                        <span>Ver especificaciones técnicas</span>
+                    </button>
+
+                    <div id="gimnasio-room2b-table" class="table-container">
+                        <table class="specs-table">
+                            <thead>
+                                <tr>
+                                    <th>Característica</th>
+                                    <th>Pantalla Larga (Horizontal)</th>
+                                    <th>Pantalla Corta (Vertical)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>LED TYPE</td>
+                                    <td>SMD X2.60</td>
+                                    <td>SMD X2.60</td>
+                                </tr>
+                                <tr>
+                                    <td>Pixel Pitch</td>
+                                    <td>2.6 mm</td>
+                                    <td>2.6 mm</td>
+                                </tr>
+                                <tr>
+                                    <td>IC driver</td>
+                                    <td>3840Hz</td>
+                                    <td>3840Hz</td>
+                                </tr>
+                                <tr>
+                                    <td>Cabinet size</td>
+                                    <td>500mm × 500mm</td>
+                                    <td>500mm × 500mm</td>
+                                </tr>
+                                <tr>
+                                    <td>Module size</td>
+                                    <td>250mm × 250mm</td>
+                                    <td>250mm × 250mm</td>
+                                </tr>
+                                <tr>
+                                    <td>Driver mode</td>
+                                    <td>1/32 scan</td>
+                                    <td>1/32 scan</td>
+                                </tr>
+                                <tr>
+                                    <td>Peso pieza</td>
+                                    <td>0,35 kg</td>
+                                    <td>0,35 kg</td>
+                                </tr>
+                                <tr>
+                                    <td>Color Configuration</td>
+                                    <td>1R1G1B</td>
+                                    <td>1R1G1B</td>
+                                </tr>
+                                <tr>
+                                    <td>Tamaño largo × alto</td>
+                                    <td>15000 × 1000 mm</td>
+                                    <td>5000 × 1000 mm</td>
+                                </tr>
+                                <tr>
+                                    <td>Resolución largo × alto</td>
+                                    <td>5769 × 385 píxeles</td>
+                                    <td>1923 × 385 píxeles</td>
+                                </tr>
+                                <tr>
+                                    <td>Total Screen resolution</td>
+                                    <td>2.218.935 píxeles</td>
+                                    <td>739.645 píxeles</td>
+                                </tr>
+                                <tr>
+                                    <td colspan="3"
+                                        style="text-align: center; background-color: #f0f9ff; font-weight: bold;">
+                                        Resolución combinada total: <span
+                                            style="color: var(--gimnasio-color);">2.958.580 píxeles</span>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="mt-6">
+                        <span class="price-tag">Solicitar presupuesto</span>
+                        <button class="specs-btn" onclick="openSpecsFromButton(this)">
+                            <i class="fas fa-info-circle mr-2"></i>Ver más especificaciones
+                        </button>
+                    </div>
+
+                    <!-- Botón GALERÍA en cada subsección -->
+                    <button onclick="openGallery('gimnasio-room2-b')" class="gallery-btn-subsection btn-gimnasio">
+                        <i class="fas fa-images"></i> Ver Galería Completa
+                    </button>
+                </div>
+
+                <div class="subsection-card" style="color: var(--gimnasio-color);">
+                    <h3 class="text-xl font-bold text-gimnasio mb-4">Room 3</h3>
+                    <p class="text-slate-600 mb-4"><strong>Modelo:</strong> INDOOR X P1.95 LED DISPLAY</p>
+
+                    <button class="toggle-table-btn" onclick="toggleTable('gimnasio-room3-table')">
+                        <i class="fas fa-chevron-down"></i>
+                        <span>Ver especificaciones técnicas</span>
+                    </button>
+
+                    <div id="gimnasio-room3-table" class="table-container">
+                        <table class="specs-table">
+                            <thead>
+                                <tr>
+                                    <th>Característica</th>
+                                    <th>Especificación</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>LED TYPE</td>
+                                    <td>SMD X 1.95</td>
+                                </tr>
+                                <tr>
+                                    <td>Pixel Pitch</td>
+                                    <td>1.95 mm</td>
+                                </tr>
+                                <tr>
+                                    <td>IC driver</td>
+                                    <td>3840Hz</td>
+                                </tr>
+                                <tr>
+                                    <td>Cabinet size</td>
+                                    <td>500mm × 500mm</td>
+                                </tr>
+                                <tr>
+                                    <td>Module size</td>
+                                    <td>250mm × 250mm</td>
+                                </tr>
+                                <tr>
+                                    <td>Driver mode</td>
+                                    <td>1/32 scan</td>
+                                </tr>
+                                <tr>
+                                    <td>Peso pieza</td>
+                                    <td>0,35 kg</td>
+                                </tr>
+                                <tr>
+                                    <td>Color Configuration</td>
+                                    <td>1R1G1B</td>
+                                </tr>
+                                <tr>
+                                    <td>Tamaño largo × alto</td>
+                                    <td>4000 × 1000 mm</td>
+                                </tr>
+                                <tr>
+                                    <td>Resolución largo × alto</td>
+                                    <td>2051 × 513 píxeles</td>
+                                </tr>
+                                <tr>
+                                    <td>Total Screen resolution</td>
+                                    <td>1.051.940 píxeles</td>
+                                </tr>
+                                <tr>
+                                    <td>Cantidad de módulos</td>
+                                    <td>64 piezas</td>
+                                </tr>
+                                <tr>
+                                    <td>Cantidad de cabinas</td>
+                                    <td>16 piezas</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="mt-6">
+                        <span class="price-tag">Solicitar presupuesto</span>
+                        <button class="specs-btn" onclick="openSpecsFromButton(this)">
+                            <i class="fas fa-info-circle mr-2"></i>Ver más especificaciones
+                        </button>
+                    </div>
+
+                    <!-- Botón GALERÍA en cada subsección -->
+                    <button onclick="openGallery('gimnasio-room3')" class="gallery-btn-subsection btn-gimnasio">
+                        <i class="fas fa-images"></i> Ver Galería Completa
+                    </button>
+                </div>
+            </div>
+        </section>
+
+
+
+        <!-- Sección 5: VESTUARIO MASCULINO -->
+        <section id="vestuario-masculino" class="section-card scroll-mt-24 section-vestuario">
+            <div class="flex items-center mb-6">
+                <span class="section-number vestuario">05</span>
+                <h2 class="text-3xl font-black text-slate-900">Vestuario Masculino</h2>
+            </div>
+            <p class="text-lg text-slate-600 mb-6">
+            </p>
+            <p class="text-slate-600 mb-4"><strong>Modelo:</strong> INDOOR X P2.6 SMD LED DISPLAY</p>
+
+            <button class="toggle-table-btn" onclick="toggleTable('vest-m')">
+                <i class="fas fa-chevron-down"></i>
+                <span>Ver especificaciones técnicas</span>
+            </button>
+
+            <div id="vest-m" class="table-container">
+                <table class="specs-table">
+                    <thead>
+                        <tr>
+                            <th>Característica</th>
+                            <th>Especificación</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>LED TYPE</td>
+                            <td>SMD X2.60</td>
+                        </tr>
+                        <tr>
+                            <td>Pixel Pitch</td>
+                            <td>2.6</td>
+                        </tr>
+                        <tr>
+                            <td>IC driver</td>
+                            <td>3840Hz</td>
+                        </tr>
+                        <tr>
+                            <td>Cabinet size</td>
+                            <td>500mm*500mm</td>
+                        </tr>
+                        <tr>
+                            <td>Module size</td>
+                            <td>250mm*250mm</td>
+                        </tr>
+                        <tr>
+                            <td>Driver mode</td>
+                            <td>1/32 scan</td>
+                        </tr>
+                        <tr>
+                            <td>Peso pieza</td>
+                            <td>0,35 kg</td>
+                        </tr>
+                        <tr>
+                            <td>Color Configuration</td>
+                            <td>1R1G1B</td>
+                        </tr>
+                        <tr>
+                            <td>Tamaño largo*alto</td>
+                            <td>5000/1000mm</td>
+                        </tr>
+                        <tr>
+                            <td>Resolución largo*alto</td>
+                            <td>1923/385</td>
+                        </tr>
+                        <tr>
+                            <td>Total Screen resolution</td>
+                            <td>739645</td>
+                        </tr>
+                        <tr>
+                            <td>Cantidad de módulos</td>
+                            <td>80 pcs</td>
+                        </tr>
+                        <tr>
+                            <td>Cantidad de cabinas</td>
+                            <td>20 pcs</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="mt-6">
+                <span class="price-tag">Solicitar presupuesto</span>
+                <button class="specs-btn" onclick="openSpecsFromButton(this)">
+                    <i class="fas fa-info-circle mr-2"></i>Ver más especificaciones
+                </button>
+            </div>
+
+            <div class="mt-8 text-center">
+                <button onclick="openGallery('vestuario-masculino')" class="gallery-btn-section btn-vestuario">
+                    <i class="fas fa-images"></i> Ver Galería Completa
+                </button>
+                <p class="text-sm text-slate-500 mt-3 text-center">3 imágenes + 2 videos demostrativos</p>
+            </div>
+        </section>
+
+        <!-- Sección 6: VESTUARIO FEMENINO -->
+        <section id="vestuario-femenino" class="section-card scroll-mt-24 section-vestuario">
+            <div class="flex items-center mb-6">
+                <span class="section-number vestuario">06</span>
+                <h2 class="text-3xl font-black text-slate-900">Vestuario Femenino</h2>
+            </div>
+            <p class="text-lg text-slate-600 mb-6">
+            </p>
+            <p class="text-slate-600 mb-4"><strong>Modelo:</strong> PANTALLA MÓVIL TRIPLE DE GRAN DEFINICIÓN</p>
+            <span class="price-tag">Solicitar presupuesto</span>
+            <!--<div class="mt-6">
+                <span class="price-tag">Solicitar presupuesto</span>
+                <button class="specs-btn" onclick="openSpecsFromButton(this)">
+                    <i class="fas fa-info-circle mr-2"></i>Ver más especificaciones
+                </button>
+            </div>-->
+
+            <div class="mt-8 text-center">
+                <button onclick="openGallery('vestuario-femenino')" class="gallery-btn-section btn-vestuario">
+                    <i class="fas fa-images"></i> Ver Galería Completa
+                </button>
+                <p class="text-sm text-slate-500 mt-3 text-center">3 imágenes + 2 videos demostrativos</p>
+            </div>
+        </section>
+
+        <!-- Sección 7: HALL DE ENTRADA -->
+        <section id="hall-entrada" class="section-card scroll-mt-24 section-hall">
+            <div class="flex items-center mb-6">
+                <span class="section-number hall">07</span>
+                <h2 class="text-3xl font-black text-slate-900">Hall de Entrada</h2>
+            </div>
+            <p class="text-lg text-slate-600 mb-8">
+            </p>
+
+            <!-- Subsección 1: Pantalla Pared -->
+            <!-- Subsección 1: Pantalla Pared -->
+            <div class="subsection-card mb-6" style="color: var(--hall-color);">
+                <h3 class="text-xl font-bold text-hall mb-4">1) Pantalla Pared</h3>
+                <p class="text-slate-600 mb-4"><strong>Modelo:</strong> INDOOR X P1.95 LED DISPLAY</p>
+
+                <button class="toggle-table-btn" onclick="toggleTable('hall-pared-table')">
+                    <i class="fas fa-chevron-down"></i>
+                    <span>Ver especificaciones técnicas</span>
+                </button>
+
+                <div id="hall-pared-table" class="table-container">
+                    <table class="specs-table">
+                        <thead>
+                            <tr>
+                                <th>Característica</th>
+                                <th>Especificación</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>LED TYPE</td>
+                                <td>SMD X 1.95</td>
+                            </tr>
+                            <tr>
+                                <td>Pixel Pitch</td>
+                                <td>1.95 mm</td>
+                            </tr>
+                            <tr>
+                                <td>IC driver</td>
+                                <td>3840Hz</td>
+                            </tr>
+                            <tr>
+                                <td>Cabinet size</td>
+                                <td>500mm × 500mm</td>
+                            </tr>
+                            <tr>
+                                <td>Module size</td>
+                                <td>250mm × 250mm</td>
+                            </tr>
+                            <tr>
+                                <td>Driver mode</td>
+                                <td>1/32 scan</td>
+                            </tr>
+                            <tr>
+                                <td>Peso pieza</td>
+                                <td>0,35 kg</td>
+                            </tr>
+                            <tr>
+                                <td>Color Configuration</td>
+                                <td>1R1G1B</td>
+                            </tr>
+                            <tr>
+                                <td>Tamaño largo × alto</td>
+                                <td>2500 × 3000 mm</td>
+                            </tr>
+                            <tr>
+                                <td>Resolución largo × alto</td>
+                                <td>1282 × 1538 píxeles</td>
+                            </tr>
+                            <tr>
+                                <td>Total Screen resolution</td>
+                                <td>1.972.387 píxeles</td>
+                            </tr>
+                            <tr>
+                                <td>Cantidad de módulos</td>
+                                <td>120 piezas</td>
+                            </tr>
+                            <tr>
+                                <td>Cantidad de cabinas</td>
+                                <td>30 piezas</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="mt-6">
+                    <span class="price-tag">Solicitar presupuesto</span>
+                    <button class="specs-btn" onclick="openSpecsFromButton(this)">
+                        <i class="fas fa-info-circle mr-2"></i>Ver más especificaciones
+                    </button>
+                </div>
+
+                <!-- Botón GALERÍA en cada subsección -->
+                <button onclick="openGallery('hall-pared')" class="gallery-btn-subsection btn-hall">
+                    <i class="fas fa-images"></i> Ver Galería Completa
+                </button>
+            </div>
+
+            <!-- Subsección 2: Puerta de entrada -->
+            <!-- Subsección 2: Puerta de entrada -->
+            <div class="subsection-card" style="color: var(--hall-color);">
+                <h3 class="text-xl font-bold text-hall mb-4">2) Puerta de entrada</h3>
+                <p class="text-slate-600 mb-4"><strong>Modelo:</strong> P6.25MM Super Film High Brightness Transparent
+                    Led Display</p>
+
+                <button class="toggle-table-btn" onclick="toggleTable('hall-puerta-table')">
+                    <i class="fas fa-chevron-down"></i>
+                    <span>Ver especificaciones técnicas</span>
+                </button>
+
+                <div id="hall-puerta-table" class="table-container">
+                    <table class="specs-table">
+                        <thead>
+                            <tr>
+                                <th>Característica</th>
+                                <th>Especificación</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Pixel Pitch</td>
+                                <td>6.25 mm</td>
+                            </tr>
+                            <tr>
+                                <td>Pixel Density</td>
+                                <td>25600 dots/m²</td>
+                            </tr>
+                            <tr>
+                                <td>IC driver</td>
+                                <td>3840Hz</td>
+                            </tr>
+                            <tr>
+                                <td>Transparencia</td>
+                                <td>80%</td>
+                            </tr>
+                            <tr>
+                                <td>Driver Mode</td>
+                                <td>Static</td>
+                            </tr>
+                            <tr>
+                                <td>Color Configuration</td>
+                                <td>1R1G1B</td>
+                            </tr>
+                            <tr>
+                                <td>Peso pieza</td>
+                                <td>0,35 kg</td>
+                            </tr>
+                            <tr>
+                                <td>Tamaño largo × alto</td>
+                                <td>1125 × 2500 mm</td>
+                            </tr>
+                            <tr>
+                                <td>Resolución largo × alto</td>
+                                <td>180 × 400 píxeles</td>
+                            </tr>
+                            <tr>
+                                <td>Total Screen resolution</td>
+                                <td>72.000 dots</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="mt-6">
+                    <span class="price-tag">Solicitar presupuesto</span>
+                    <button class="specs-btn" onclick="openSpecsFromButton(this)">
+                        <i class="fas fa-info-circle mr-2"></i>Ver más especificaciones
+                    </button>
+                </div>
+
+                <!-- Botón GALERÍA en cada subsección -->
+                <button onclick="openGallery('hall-puerta')" class="gallery-btn-subsection btn-hall">
+                    <i class="fas fa-images"></i> Ver Galería Completa
+                </button>
+            </div>
+        </section>
+
+
+        <!-- Sección 9: PANTALLAS MÓVILES PARA EXTERIORES -->
+        <section id="pantallas-moviles" class="section-card scroll-mt-24 section-moviles">
+            <div class="flex items-center mb-6">
+                <span class="section-number moviles">09</span>
+                <h2 class="text-3xl font-black text-slate-900">Pantallas móviles para exteriores</h2>
+            </div>
+            <p class="text-lg text-slate-600 mb-6">
+                Para la realización de actividades al aire libre proponemos la compra de 3 posters que se pueden unir en
+                una sola pantalla si se quiere.
+                Totalmente móviles para instalar en cualquier sitio.
+            </p>
+            <p class="text-slate-600 mb-4"><strong>Medidas por pantalla:</strong> 1m x 1,75m</p>
+            <p class="text-slate-600 mb-6"><strong>Característica principal:</strong> 3 pantallas independientes que
+                pueden unirse para formar una pantalla grande continua.</p>
+
+            <div class="mt-6">
+                <span class="price-tag">Solicitar presupuesto</span>
+            </div>
+
+            <div class="mt-8 text-center">
+                <button onclick="openGallery('pantallas-moviles')" class="gallery-btn-section btn-moviles">
+                    <i class="fas fa-images"></i> Ver Galería Completa
+                </button>
+                <p class="text-sm text-slate-500 mt-3 text-center">3 imágenes + 2 videos demostrativos</p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 py-12 text-slate-500 text-sm mt-12" id="contacto">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <div class="flex flex-col md:flex-row items-center justify-center gap-8 mb-8">
+                <div class="text-center">
+                    
+                    
+                </div>
+
+                <div class="hidden md:block h-16 w-px bg-slate-700"></div>
+
+                <div class="text-center">
+                    <img src="./assets/Dibujo01-NoBAK.png" alt="MERCHANDREAM" class="h-16 mx-auto mb-4">
+                    <p class="text-slate-400">Tecnología LED Profesional para Clubes Deportivos</p>
+                </div>
+            </div>
+
+            <div class="flex flex-col md:flex-row justify-center items-center gap-6 mb-8">
+                <a href="/cdn-cgi/l/email-protection#9df9f4eff8fefef4f2f3b3faf8f3f8effcf1ddf0f8effef5fcf3f9eff8fcf0b3f8ee" target="_blank" class="hover:text-white transition-colors flex items-center bg-white/5 px-6 py-3 rounded-full border border-white/10 italic">
+                    <i class="fas fa-envelope mr-2 text-club-primary"></i> <span class="__cf_email__" data-cfemail="07636e756264646e6869296062696275666b476a6275646f6669637562666a296274">direccion.general@merchandream.es</span>
+                </a>
+                <a href="tel:+34605195744"
+                    class="hover:text-white transition-colors flex items-center bg-white/5 px-6 py-3 rounded-full border border-white/10 italic">
+                    <i class="fas fa-phone mr-2 text-club-primary"></i> +34 605 195 744
+                </a>
+            </div>
+            <div class="pt-8 border-t border-white/5 text-xs uppercase tracking-widest font-bold">
+                &copy; 2026 Merchandream & MERCHANDREAM.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal Único para Galerías -->
+    <div id="galleryModal" class="modal">
+        <div class="modal-content">
+            <button onclick="closeModal()" class="btn-close-xl" title="Cerrar">&times;</button>
+            <h3 id="modalTitle"
+                class="text-3xl font-black italic uppercase mb-6 border-l-8 border-club-primary pl-6 text-slate-800">
+            </h3>
+
+            <div class="carousel-container">
+                <button id="prevBtn" class="carousel-nav prev hidden" onclick="prevSlide()">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+
+                <div id="carouselTrack" class="carousel-track">
+                    <!-- Las imágenes se insertan dinámicamente -->
+                </div>
+
+                <button id="nextBtn" class="carousel-nav next" onclick="nextSlide()">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+
+            <!-- 2 Videos lado a lado -->
+            <div class="videos-container">
+                <div class="video-wrapper">
+                    <video id="modalVideo1" class="modal-video" controls loop>
+                        <!-- La fuente del video se inserta dinámicamente -->
+                    </video>
+                    <div class="video-caption">Video demostrativo 1</div>
+                </div>
+                <div class="video-wrapper">
+                    <video id="modalVideo2" class="modal-video" controls loop>
+                        <!-- La fuente del video se inserta dinámicamente -->
+                    </video>
+                    <div class="video-caption">Video demostrativo 2</div>
+                </div>
+            </div>
+
+            <div id="modalDescription" class="mt-6 text-gray-600 text-lg">
+                <!-- Descripción dinámica -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Especificaciones Técnicas (NUEVO) -->
+    <div id="specsModal" class="specs-modal">
+        <div class="specs-modal-content">
+            <div class="specs-modal-header">
+                <h3 id="specsModalTitle" class="specs-modal-title">Especificaciones Técnicas</h3>
+                <button onclick="closeSpecsModal()" class="specs-modal-close" title="Cerrar">&times;</button>
+            </div>
+            <div id="specsModalContent" class="specs-modal-body">
+                <!-- El contenido de las especificaciones se cargará aquí dinámicamente -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Técnico CrystalBlink -->
+    <div id="techModal" class="modal">
+        <div class="modal-content">
+            <button onclick="closeTechModal()" class="btn-close-xl" title="Cerrar">&times;</button>
+
+            <div class="modal-header text-center mb-8">
+                <h2 class="text-3xl font-bold text-crystal-primary mb-2">Ficha Técnica CrystalBlink</h2>
+                <p class="text-gray-600">Dimensiones y Rendimiento de Película Inteligente Autoadhesiva</p>
+            </div>
+
+            <div class="space-y-8">
+                <!-- Tabla 1: Dimensiones -->
+                <div>
+                    <h3 class="text-xl font-bold text-crystal-primary mb-4">1. Dimensiones del Producto</h3>
+                    <div class="table-container">
+                        <table class="specs-table">
+                            <thead>
+                                <tr>
+                                    <th>Elemento</th>
+                                    <th>Especificación / Grosor</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Grosor Total (sin film protector)</td>
+                                    <td>0.47mm</td>
+                                </tr>
+                                <tr>
+                                    <td>Película PDLC</td>
+                                    <td>0.38mm</td>
+                                </tr>
+                                <tr>
+                                    <td>Pegamento AB</td>
+                                    <td>90μm</td>
+                                </tr>
+                                <tr>
+                                    <td>Film Protector pE</td>
+                                    <td>35μm</td>
+                                </tr>
+                                <tr>
+                                    <td>Film de liberación pET</td>
+                                    <td>50μm</td>
+                                </tr>
+                                <tr>
+                                    <td>Ancho Personalizado (Hoja)</td>
+                                    <td>1000, 1200, 1500, 1800 (mm)</td>
+                                </tr>
+                                <tr>
+                                    <td>Largo Personalizado (Hoja)</td>
+                                    <td>Según requerimientos</td>
+                                </tr>
+                                <tr>
+                                    <td>Ancho (Rollo)</td>
+                                    <td>1020, 1220, 1520, 1820 (mm)</td>
+                                </tr>
+                                <tr>
+                                    <td>Largo (Rollo)</td>
+                                    <td>≤50m / rollo</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Tabla 2: Propiedades Físicas -->
+                <div>
+                    <h3 class="text-xl font-bold text-crystal-primary mb-4">2. Propiedades Físicas</h3>
+                    <div class="table-container">
+                        <table class="specs-table">
+                            <thead>
+                                <tr>
+                                    <th>Propiedad</th>
+                                    <th>Estado / Resultado</th>
+                                    <th>Estándar de Prueba</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Voltaje de Trabajo</td>
+                                    <td>48V/AC o 60V/AC</td>
+                                    <td>Analizador de potencia</td>
+                                </tr>
+                                <tr>
+                                    <td>Consumo de Energía</td>
+                                    <td>3.7W/m² (Encendido)</td>
+                                    <td>Autotransformador</td>
+                                </tr>
+                                <tr>
+                                    <td>Tiempo de Respuesta</td>
+                                    <td>Off → On: ≤ 60ms | On → Off: ≤ 20ms</td>
+                                    <td>Tester LCD</td>
+                                </tr>
+                                <tr>
+                                    <td>Temperatura de Trabajo</td>
+                                    <td>-20°C a 70°C</td>
+                                    <td>Tester humedad/temperatura</td>
+                                </tr>
+                                <tr>
+                                    <td>Vida Útil</td>
+                                    <td>&gt; 100,000 horas</td>
+                                    <td>GB18910.5-2008</td>
+                                </tr>
+                                <tr>
+                                    <td>Ciclos de Conmutación</td>
+                                    <td>&gt; 200 millones de veces</td>
+                                    <td>Tester de ciclos</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Tabla 3: Rendimiento Óptico -->
+                <div>
+                    <h3 class="text-xl font-bold text-crystal-primary mb-4">3. Rendimiento Óptico (Modelo RS-G2Z)</h3>
+                    <div class="table-container">
+                        <table class="specs-table">
+                            <thead>
+                                <tr>
+                                    <th>Estado</th>
+                                    <th>Haze (Neblina)</th>
+                                    <th>Transparencia</th>
+                                    <th>Bloqueo IR</th>
+                                    <th>Bloqueo UV</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>OFF (Opaco)</strong></td>
+                                    <td>100%</td>
+                                    <td>82.2%</td>
+                                    <td>73%</td>
+                                    <td>99.99%</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>ON (Transparente)</strong></td>
+                                    <td>1.47%</td>
+                                    <td>90.4%</td>
+                                    <td>15%</td>
+                                    <td>99.4%</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+        // ==============================================
+        // SISTEMA DE ESPECIFICACIONES TÉCNICAS
+        // ==============================================
+
+        // Datos de características procesados del txt
+        const modelosEspecificaciones = {
+            "INDOOR X P2.6 SMD LED DISPLAY": {
+                "Constitución LED": "Types",
+                "Brillo": "600-700cd/m²",
+                "Ángulo de visión": "Horizontal 160° Vertical 160°",
+                "Distancia mínima de visión": "≥2.6 metros",
+                "Escala de grises": "16bit",
+                "Temperatura de color": "8500K",
+                "Frecuencia de actualización": "3840Hz",
+                "Material": "Fundición a presión",
+                "Voltaje de entrada": "AC220V/50Hz o AC110V/60Hz",
+                "Consumo de energía (MAX/AVE)": "620W/m² - 310W/m²",
+                "MTBF": ">10,000 horas",
+                "Vida útil": "≥100,000 horas",
+                "Clasificación IP": "IP45",
+                "Temperatura de operación": "-20℃ ~ 50℃",
+                "Humedad de operación": "10% ~ 90%",
+                "Mantenimiento": "Frontal y trasero",
+                "Certificaciones": "CE, CCC, ROHS, ISO9001",
+                "Tiempo de garantía": "2 años",
+                "Sistema de control": "NovaStar",
+                "Fuente de alimentación": "5V 40A 220V"
+            },
+            "Rolling Led Screen P2.6": {
+                "Constitución LED": "Types",
+                "Tamaño de LAMP": "GOB1415",
+                "Paso de píxel": "2.604 mm",
+                "Resolución del módulo": "192x24",
+                "Píxeles del módulo": "4609",
+                "Tamaño del módulo": "768pcs (562x62.5mm)",
+                "Resolución de pantalla (W*H)": "1536 x 1344",
+                "Tamaño de pantalla (W X H)": "4000 x 3500mm",
+                "Configuración de color": "1R1G1B",
+                "Densidad de píxeles": "147456 píxeles/m²",
+                "Resolución total de pantalla": "2064648",
+                "Brillo": "750 - 1000 cd/m²",
+                "Modo de control": "1/24 SCAN",
+                "Ángulo de visión": "Horizontal 140° Vertical 140°",
+                "Distancia mínima de visión": "≥2.6 metros",
+                "Escala de grises": "14bit",
+                "Temperatura de color": "8500K",
+                "Frecuencia de actualización": "3840Hz",
+                "Voltaje de entrada": "AC220V/50Hz o AC110V/60Hz",
+                "Consumo de energía (MAX/AVE)": "510/170W/m²",
+                "MTBF": ">10,000 horas",
+                "Vida útil": "≥100,000 horas",
+                "Clasificación IP (Frontal/Trasera)": "IP63/IP21",
+                "Temperatura de operación": "-20℃ ~ 50℃",
+                "Humedad de operación": "10% ~ 90%",
+                "Peso por módulo": "0.3 KG",
+                "Compatibilidad de fuente": "AV, DVI, HDMI, SDI, S-Video, DP, etc.",
+                "Tiempo de garantía": "2 años",
+                "Sistema de control": "NovaStar",
+                "Fuente de alimentación": "5V 40A 220V"
+            },
+            "INDOOR X P1.95 GOB LED DISPLAY": {
+                "Constitución LED": "Types",
+                "Brillo": "600-700cd/m²",
+                "Cantidad de módulos/cabinas": "112 piezas/28 piezas (7*4)",
+                "Ángulo de visión": "Horizontal 160° Vertical 160°",
+                "Distancia mínima de visión": "≥1.95 metros",
+                "Escala de grises": "16bit",
+                "Temperatura de color": "8500K",
+                "Frecuencia de actualización": "3840Hz",
+                "Material": "Hierro",
+                "Voltaje de entrada": "AC220V/50Hz o AC110V/60Hz",
+                "Consumo de energía (MAX/AVE)": "620W/m² - 310W/m²",
+                "MTBF": ">10,000 horas",
+                "Vida útil": "≥100,000 horas",
+                "Clasificación IP": "IP45",
+                "Temperatura de operación": "-20℃ ~ 50℃",
+                "Humedad de operación": "10% ~ 95%",
+                "Mantenimiento": "Frontal y trasero",
+                "Certificaciones": "CE, CCC, ROHS, ISO9001",
+                "Tiempo de garantía": "2 años",
+                "Sistema de control": "NovaStar",
+                "Fuente de alimentación": "5V 40A 220V"
+            },
+            "Pantalla rotativa Ten Layer Double-sided Rotating Screen": {
+                "Constitución LED": "Types",
+                "Modelo de producto": "P2.85",
+                "Tamaño de la caja de matriz": "750mm x 250mm",
+                "Entorno de aplicación": "Interior",
+                "Brillo": "800-1000cd/m²",
+                "Frecuencia de actualización": "3840Hz",
+                "Voltaje de entrada": "AC220V/50Hz o AC110V/60Hz",
+                "Vida útil": "≥100,000 horas",
+                "Base": "750mm*300mm",
+                "Altura total": "2.85m",
+                "Altura del suelo deportivo": "2.5m",
+                "Altura de la base": "0.3m",
+                "Distancia mínima de visión": "≥2.6 metros",
+                "Escala de grises": "14bit",
+                "MTBF": ">10,000 horas",
+                "Clasificación IP": "IP45",
+                "Temperatura de operación": "-30℃ ~ 80℃",
+                "Humedad de operación": "10% ~ 95%",
+                "Temperatura de color": "8500K",
+                "Certificaciones": "CE, CCC, ROHS, ISO9001",
+                "Compatibilidad de fuente": "AV, DVI, HDMI, SDI, S-Video, DP, etc.",
+                "Sistema de control": "NovaStar"
+            },
+            "P6.25MM Super Film High Brightness": {
+                "Brillo": "4000-4500cd/m²",
+                "Ángulo de visión": "Horizontal 140° Vertical 140°",
+                "Distancia mínima de visión": "≥6.25 metros",
+                "Escala de grises": "14bit",
+                "Temperatura de color": "8500K",
+                "Frecuencia de actualización": "3840Hz",
+                "Fuente de alimentación": "5V 40A 220V",
+                "Voltaje de entrada": "AC220V/50Hz o AC110V/60Hz",
+                "Consumo de energía (MAX/AVE)": "600W/m² - 240W/m²",
+                "MTBF": ">10,000 horas",
+                "Vida útil": "≥100,000 horas",
+                "Clasificación IP": "IP45",
+                "Temperatura de operación": "-20℃ ~ 80℃",
+                "Humedad de operación": "10% ~ 95%",
+                "Compatibilidad de fuente": "AV, DVI, HDMI, SDI, S-Video, DP, etc.",
+                "Certificaciones": "CE, CCC, ROHS, ISO9001"
+            },
+            "INDOOR X P1.95 LED DISPLAY": {
+                "Constitución LED": "Types",
+                "Brillo": "600-700cd/m²",
+                "Ángulo de visión": "Horizontal 160° Vertical 160°",
+                "Distancia mínima de visión": "≥1.95 metros",
+                "Escala de grises": "16bit",
+                "Temperatura de color": "8500K",
+                "Frecuencia de actualización": "3840Hz",
+                "Material": "Hierro",
+                "Voltaje de entrada": "AC220V/50Hz o AC110V/60Hz",
+                "Consumo de energía (MAX/AVE)": "620W/m² - 310W/m²",
+                "MTBF": ">10,000 horas",
+                "Vida útil": "≥100,000 horas",
+                "Clasificación IP": "IP45",
+                "Temperatura de operación": "-20℃ ~ 50℃",
+                "Humedad de operación": "10% ~ 95%",
+                "Mantenimiento": "Frontal y trasero",
+                "Certificaciones": "CE, CCC, ROHS, ISO9001",
+                "Tiempo de garantía": "2 años",
+                "Sistema de control": "NovaStar",
+                "Fuente de alimentación": "5V 40A 220V"
+            }
+        };
+
+        // Función mejorada para abrir especificaciones desde un botón
+        function openSpecsFromButton(button) {
+            // Buscar el contenedor de la opción específica (el div padre más cercano que contiene la opción)
+            let container = button.closest('div.mb-6, div:has(.price-tag)') || button.parentElement;
+
+            let modeloEncontrado = null;
+
+            if (container) {
+                // Buscar texto que contenga "OPCIÓN" o directamente el nombre del modelo
+                const elementos = container.querySelectorAll('p, span, h3, h4');
+
+                // Primero: buscar "OPCIÓN X: [Nombre del modelo]"
+                for (const elemento of elementos) {
+                    const texto = elemento.textContent || '';
+
+                    if (texto.includes('OPCIÓN')) {
+                        // Extraer el texto después de "OPCIÓN X: "
+                        const match = texto.match(/OPCIÓN\s*\d+:\s*(.+)/i);
+                        if (match && match[1]) {
+                            const textoOpcion = match[1].trim();
+
+                            // Buscar coincidencia con los modelos disponibles
+                            for (const modelo in modelosEspecificaciones) {
+                                if (textoOpcion.includes(modelo) || modelo.includes(textoOpcion.split('(')[0].trim())) {
+                                    modeloEncontrado = modelo;
+                                    break;
+                                }
+                            }
+                            if (modeloEncontrado) break;
+                        }
+                    }
+                }
+
+                // Segundo: buscar directamente nombres de modelos
+                if (!modeloEncontrado) {
+                    const textoCompleto = container.textContent || '';
+                    for (const modelo in modelosEspecificaciones) {
+                        // Verificar si el modelo está contenido en el texto o viceversa
+                        if (textoCompleto.includes(modelo) || modelo.includes(textoCompleto.split('(')[0].trim())) {
+                            modeloEncontrado = modelo;
+                            break;
+                        }
+                    }
+                }
+            }
+
+            // Si encontramos un modelo, mostrar las especificaciones
+            if (modeloEncontrado && modelosEspecificaciones[modeloEncontrado]) {
+                openSpecsModal(modeloEncontrado);
+            } else {
+                // Si no se encuentra, intentar con el texto del botón o mostrar error
+                const containerGrande = button.closest('.subsection-card') || button.closest('.section-card');
+                const textoCompleto = (containerGrande ? containerGrande.textContent : '') || '';
+
+                // Buscar cualquier modelo en el texto completo
+                for (const modelo in modelosEspecificaciones) {
+                    if (textoCompleto.includes(modelo)) {
+                        modeloEncontrado = modelo;
+                        break;
+                    }
+                }
+
+                if (modeloEncontrado && modelosEspecificaciones[modeloEncontrado]) {
+                    openSpecsModal(modeloEncontrado);
+                } else {
+                    // Mostrar mensaje de error
+                    document.getElementById('specsModalTitle').textContent = 'Modelo no encontrado';
+                    document.getElementById('specsModalContent').innerHTML = `
+                <div class="text-center p-8">
+                    <i class="fas fa-exclamation-triangle text-4xl text-yellow-500 mb-4"></i>
+                    <p class="text-lg font-semibold mb-2">No se encontraron especificaciones para este modelo</p>
+                    <p class="text-gray-600">Contacta con nosotros para obtener las especificaciones técnicas completas.</p>
+                </div>
+            `;
+                    document.getElementById('specsModal').style.display = 'block';
+                    document.body.style.overflow = 'hidden';
+                }
+            }
+        }
+
+        // Función para abrir el modal de especificaciones
+        function openSpecsModal(modelo) {
+            const especificaciones = modelosEspecificaciones[modelo];
+
+            if (!especificaciones) {
+                openSpecsFromButton(document.activeElement);
+                return;
+            }
+
+            // Actualizar título del modal
+            document.getElementById('specsModalTitle').textContent = `Especificaciones Técnicas: ${modelo}`;
+
+            // Generar tabla de especificaciones
+            let tablaHTML = `
+                <div class="overflow-x-auto">
+                    <table class="specs-table-modal">
+                        <thead>
+                            <tr>
+                                <th>Característica</th>
+                                <th>Especificación</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+            `;
+
+            for (const [caracteristica, valor] of Object.entries(especificaciones)) {
+                tablaHTML += `
+                    <tr>
+                        <td><strong>${caracteristica}</strong></td>
+                        <td>${valor}</td>
+                    </tr>
+                `;
+            }
+
+            tablaHTML += `
+                        </tbody>
+                    </table>
+                </div>
+            `;
+
+            // Insertar contenido en el modal
+            document.getElementById('specsModalContent').innerHTML = tablaHTML;
+
+            // Mostrar el modal
+            document.getElementById('specsModal').style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+
+        // Función para cerrar el modal de especificaciones
+        function closeSpecsModal() {
+            document.getElementById('specsModal').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        // Cerrar modal al hacer clic fuera del contenido
+        document.getElementById('specsModal').addEventListener('click', function (e) {
+            if (e.target === this) {
+                closeSpecsModal();
+            }
+        });
+
+        // Cerrar con tecla ESC
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape' && document.getElementById('specsModal').style.display === 'block') {
+                closeSpecsModal();
+            }
+        });
+
+        // ==============================================
+        // CÓDIGO EXISTENTE (sin modificar)
+        // ==============================================
+
+        // Datos de las galerías
+        const galleries = {
+            'piscina-columnas': {
+                title: 'Pantalla entre Columnas - Piscina',
+                description: 'Perfecta para mostrar tiempos de competición, resultados y publicidad de patrocinadores durante eventos acuáticos.',
+                images: [
+                    './assets/Piscina/EntreColumnas/Pic01.png'
+                ],
+                videos: ['./assets/Piscina/EntreColumnas/Video01.mp4', './assets/Piscina/EntreColumnas/Video02.mp4']
+            },
+            'piscina-intermedia': {
+                title: 'Pantalla Intermedia Columnas - Piscina',
+                description: 'Dos opciones innovadoras para días de competición: Rolling Led Screen o pantalla rotativa de doble cara. Ambas ofrecen gran impacto visual.',
+                images: [
+                    './assets/Piscina/Intermedia/Pic01.png'
+                ],
+                videos: ['./assets/Piscina/Intermedia/Video01.mp4', './assets/Piscina/Intermedia/Video02.mp4']
+            },
+            'piscina-calles': {
+                title: 'Piscinas con 3 y 6 calles',
+                description: 'Modelos con tecnología GOB para mayor protección contra humedad y golpes. Ideal para piscinas con múltiples carriles.',
+                images: [
+                    './assets/Piscina/3y6/Pic01.png',
+                    './assets/Piscina/3y6/Pic02.png'
+                ],
+                videos: ['./assets/Piscina/3y6/Video01.mp4', './assets/Piscina/3y6/Video02.mp4']
+            },
+            'gimnasio-room1-a': {
+                title: 'Gimnasio Room 1 - Pantalla A',
+                description: 'Pantalla de alta visibilidad para Room 1 del gimnasio. Resistente a vibraciones y sudoración.',
+                images: [
+                    './assets/Gimnasio/Room1/PantallaA/Pic01.png',
+                    './assets/Gimnasio/Room1/PantallaA/Pic02.png',
+                    './assets/Gimnasio/Room1/PantallaA/Pic03.png'
+                ],
+                videos: ['./assets/Gimnasio/Room1/PantallaA/Video01.mp4', './assets/Gimnasio/Room1/PantallaA/Video02.mp4']
+            },
+            'gimnasio-room1-b': {
+                title: 'Gimnasio Room 1 - Pantalla B',
+                description: 'Segunda pantalla para Room 1 del gimnasio. Formato optimizado para rutinas de ejercicio.',
+                images: [
+                    './assets/Gimnasio/Room1/PantallaB/Pic01.png'
+                ],
+                videos: ['./assets/Gimnasio/Room1/PantallaB/Video01.mp4', './assets/Gimnasio/Room1/PantallaA/Video01.mp4']
+            },
+            'gimnasio-room2-a': {
+                title: 'Gimnasio Room 2 - Pantalla A (Transparente)',
+                description: 'Pantalla transparente de alta luminosidad para Room 2. Permite ver a través mientras muestra contenido.',
+                images: [
+                    './assets/Gimnasio/Room2/PantallaA/Pic01.png'
+                ],
+                videos: ['./assets/Gimnasio/Room2/PantallaA/Video01.mp4', './assets/Piscina/3y6/Video01.mp4']
+            },
+            'gimnasio-room2-b': {
+                title: 'Gimnasio Room 2 - Pantalla B (Esquina)',
+                description: 'Pantalla en esquina que une dos paredes. Solución innovadora para aprovechar espacios.',
+                images: [
+                    './assets/Gimnasio/Room2/PantallaB/Pic01.png'
+                ],
+                videos: ['./assets/Gimnasio/Room1/PantallaB/Video01.mp4', './assets/Piscina/3y6/Video01.mp4']
+            },
+            'gimnasio-room3': {
+                title: 'Gimnasio Room 3',
+                description: 'Pantalla compacta para Room 3 del gimnasio. Perfecta para clases reducidas y entrenamiento personal.',
+                images: [
+                    './assets/Gimnasio/Room3/Pic01.png'
+                ],
+                videos: ['./assets/Piscina/3y6/Video01.mp4', './assets/Piscina/3y6/Video02.mp4']
+            },
+            'escalera-horarios': {
+                title: 'Pantallas Escalera Horarios',
+                description: 'Instalación vertical para espacios reducidos en escaleras principales. Formato delgado y ligero, ideal para mensajes de bienvenida y orientación.',
+                images: [
+                    './assets/Escalera/Horarios/Pic01.png'
+                ],
+                videos: ['./assets/Piscina/EntreColumnas/Video01.mp4', './assets/Piscina/3y6/Video02.mp4']
+            },
+            'escalera-salida': {
+                title: 'Escalera Salida',
+                description: 'Despedida interactiva con agradecimientos, recordatorios de próximos eventos y encuestas de satisfacción.',
+                images: [
+                    './assets/Escalera/Salidas/Pic01.png'
+                ],
+                videos: ['./assets/Piscina/3y6/Video01.mp4', './assets/Gimnasio/Room1/PantallaA/Video02.mp4']
+            },
+            'vestuario-masculino': {
+                title: 'Vestuario Masculino',
+                description: 'Solución resistente a condiciones de alta humedad y vapor. Diseño robusto con protección contra impactos.',
+                images: [
+                    './assets/Vestuarios/Masculino/Pic01.png'
+                ],
+                videos: ['./assets/Gimnasio/Room1/PantallaA/Video02.mp4', './assets/Piscina/EntreColumnas/Video02.mp4']
+            },
+            'vestuario-femenino': {
+                title: 'Vestuario Femenino',
+                description: 'Pantalla móvil triple de gran definición. Diseño elegante y versátil para el vestuario femenino.',
+                images: [
+                    './assets/Vestuarios/Femenino/Pic01.png'
+                ],
+                videos: ['./assets/Vestuarios/Femenino/Video01.mp4', './assets/Vestuarios/Femenino/Video02.mp4']
+            },
+            'hall-pared': {
+                title: 'Hall de Entrada - Pantalla Pared',
+                description: 'Pantalla principal de recepción en la pared. Máximo impacto visual para visitantes y socios.',
+                images: [
+                    './assets/Hall/Entrada/PantallaPared/Pic01.png'
+                ],
+                videos: ['./assets/Gimnasio/Room1/PantallaA/Video01.mp4', './assets/Gimnasio/Room1/PantallaA/Video02.mp4']
+            },
+            'hall-puerta': {
+                title: 'Hall de Entrada - Puerta de entrada',
+                description: 'Pantalla transparente en la puerta de entrada. Tecnología innovadora que no obstruye la visión.',
+                images: [
+                    './assets/Hall/Entrada/Puerta/Pic01.png'
+                ],
+                videos: ['./assets/Hall/Entrada/Puerta/Video01.mp4', './assets/Gimnasio/Room2/PantallaA/Video01.mp4']
+            },
+            'letras-calle': {
+                title: 'Letras en la Calle',
+                description: 'Instalación de letras LED de gran tamaño y alta visibilidad en la fachada exterior.',
+                images: [
+                    './assets/Calle/Pic01.png'
+                ],
+                videos: ['./assets/Calle/Video01.mp4', './assets/letras-calle/video-2.mp4']
+            },
+            'pantallas-moviles': {
+                title: 'Pantallas Móviles para Exteriores',
+                description: '3 pantallas independientes que pueden unirse para formar una pantalla grande continua. Totalmente móviles para actividades al aire libre.',
+                images: [
+                    './assets/Exteriores/Pic01.png'
+                ],
+                videos: ['./assets/Exteriores/Video01.mp4', './assets/Exteriores/Video02.mp4',]
+            },
+            'crystalblink': {
+                title: 'CrystalBlink - Opacidad Variable',
+                description: 'Tecnología revolucionaria de opacidad variable. Transparente cuando está apagada, opaca cuando muestra contenido. Perfecta para separar espacios sin perder luminosidad.',
+                images: 3,
+                videos: ['./assets/CrystalBlink/Ejemplo.mp4', './assets/CrystalBlink/Ejemplo_2.mp4']
+            }
+        };
+
+        // Variables del carrusel
+        let currentGalleryId = null;
+        let currentImageIndex = 0;
+        let totalImages = 0;
+
+        // Variables CrystalBlink
+        let isCrystalActive = false;
+        let showCrystalLogo = false;
+        let currentCrystalDemo = 0;
+
+        const crystalDemos = [
+            {
+                title: "Modo Transparente",
+                description: "Estado normal sin activar CrystalBlink.",
+                state: "transparente"
+            },
+            {
+                title: "Modo Privacidad sin logo",
+                description: "Opacidad total instantánea para confidencialidad absoluta con distintos colores.",
+                state: "oscuro"
+            },
+            {
+                title: "Branding Corporativo",
+                description: "Opacidad total instantánea con proyección de logos personalizados.",
+                state: "logo"
+            }
+        ];
+
+        function openGallery(id, count) {
+            const gallery = galleries[id];
+            const modal = document.getElementById('galleryModal');
+
+            if (!gallery) {
+                console.error('Galería no encontrada:', id);
+                return;
+            }
+
+            if (!modal) {
+                console.error('Modal no encontrado');
+                return;
+            }
+
+            // Actualizar título y descripción
+            document.getElementById('modalTitle').textContent = gallery.title;
+            document.getElementById('modalDescription').textContent = gallery.description;
+
+            // Limpiar carrusel
+            const carouselTrack = document.getElementById('carouselTrack');
+            carouselTrack.innerHTML = '';
+
+            // Añadir imágenes
+            let totalSlides = 0;
+
+            if (Array.isArray(gallery.images)) {
+                // Si images es un array de rutas
+                gallery.images.forEach((src, index) => {
+                    const slide = document.createElement('div');
+                    slide.className = 'carousel-slide';
+                    slide.innerHTML = `<img src="${src}" alt="${gallery.title} - Imagen ${index + 1}">`;
+                    carouselTrack.appendChild(slide);
+                    totalSlides++;
+                });
+            } else if (typeof gallery.images === 'number') {
+                // Si images es un número (para compatibilidad con código antiguo)
+                for (let i = 1; i <= gallery.images; i++) {
+                    const slide = document.createElement('div');
+                    slide.className = 'carousel-slide';
+                    // Generar ruta basada en el ID de la galería
+                    const src = `./assets/${id.replace('-', '/')}/image${i}.jpg`;
+                    slide.innerHTML = `<img src="${src}" alt="${gallery.title} - Imagen ${i}">`;
+                    carouselTrack.appendChild(slide);
+                    totalSlides++;
+                }
+            }
+
+            // Configurar videos
+            const video1 = document.getElementById('modalVideo1');
+            const video2 = document.getElementById('modalVideo2');
+
+            if (gallery.videos && gallery.videos.length >= 2) {
+                video1.src = gallery.videos[0];
+                video2.src = gallery.videos[1];
+            } else {
+                // Videos por defecto si no hay específicos
+                video1.src = './assets/default/video-1.mp4';
+                video2.src = './assets/default/video-2.mp4';
+            }
+
+            // Resetear estado del carrusel
+            currentGalleryId = id;
+            currentImageIndex = 0;
+            totalImages = totalSlides;
+
+            // Actualizar flechas
+            updateArrows();
+
+            // Mostrar modal
+            modal.style.display = 'block';
+            document.body.style.overflow = 'hidden';
+
+            // Resetear scroll del carrusel
+            carouselTrack.scrollLeft = 0;
+        }
+
+        // Función para cerrar modal
+        function closeModal() {
+            document.getElementById('galleryModal').style.display = 'none';
+            document.body.style.overflow = 'auto';
+
+            // Pausar videos
+            const video1 = document.getElementById('modalVideo1');
+            const video2 = document.getElementById('modalVideo2');
+            video1.pause();
+            video2.pause();
+        }
+
+        // Navegación del carrusel
+        function nextSlide() {
+            if (currentImageIndex < totalImages - 1) {
+                currentImageIndex++;
+                const carouselTrack = document.getElementById('carouselTrack');
+                carouselTrack.scrollLeft = currentImageIndex * carouselTrack.offsetWidth;
+                updateArrows();
+            }
+        }
+
+        function prevSlide() {
+            if (currentImageIndex > 0) {
+                currentImageIndex--;
+                const carouselTrack = document.getElementById('carouselTrack');
+                carouselTrack.scrollLeft = currentImageIndex * carouselTrack.offsetWidth;
+                updateArrows();
+            }
+        }
+
+        // Actualizar flechas del carrusel
+        function updateArrows() {
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+
+            // Ocultar flecha izquierda si estamos en la primera imagen
+            if (currentImageIndex === 0) {
+                prevBtn.classList.add('hidden');
+            } else {
+                prevBtn.classList.remove('hidden');
+            }
+
+            // Ocultar flecha derecha si estamos en la última imagen
+            if (currentImageIndex === totalImages - 1) {
+                nextBtn.classList.add('hidden');
+            } else {
+                nextBtn.classList.remove('hidden');
+            }
+        }
+
+        // Función para expandir/colapsar tablas
+        // Función para expandir/colapsar tablas - MEJORADA
+        function toggleTable(tableId) {
+            const tableContainer = document.getElementById(tableId);
+            const button = event.currentTarget;
+
+            tableContainer.classList.toggle('collapsed');
+            button.classList.toggle('collapsed');
+
+            // Ajustar la altura máxima dinámicamente
+            if (!tableContainer.classList.contains('collapsed')) {
+                // Calcular la altura real de la tabla
+                const tableHeight = tableContainer.scrollHeight;
+                // Establecer la altura máxima para mostrar toda la tabla
+                tableContainer.style.maxHeight = tableHeight + 'px';
+            } else {
+                // Resetear la altura máxima cuando se colapsa
+                tableContainer.style.maxHeight = '0';
+            }
+        }
+
+        // Funciones CrystalBlink
+        function toggleCrystal() {
+            isCrystalActive = !isCrystalActive;
+            const panel = document.getElementById('crystalPanel');
+            const statusPill = document.getElementById('statusPill');
+            const button = document.getElementById('toggleCrystalBtn');
+
+            panel.classList.toggle('active');
+
+            if (isCrystalActive) {
+                statusPill.textContent = '🔒 PRIVACIDAD ACTIVA';
+                button.textContent = 'Desactivar CrystalBlink';
+
+                // Mostrar logo después de un delay
+                setTimeout(() => {
+                    showCrystalLogo = true;
+                    panel.classList.add('logo-visible');
+                }, 800);
+            } else {
+                statusPill.textContent = '👁️ MODO TRANSPARENTE';
+                button.textContent = 'Activar CrystalBlink';
+                showCrystalLogo = false;
+                panel.classList.remove('logo-visible');
+            }
+        }
+
+        function changeCrystalDemo(index) {
+            currentCrystalDemo = index;
+            const displayWindow = document.getElementById('displayWindow');
+            const demoTitle = document.getElementById('demoTitle');
+            const demoDesc = document.getElementById('demoDesc');
+            const dots = document.querySelectorAll('.crystal-dot');
+
+            // Actualizar ventana de demostración
+            displayWindow.className = 'display-window ' + crystalDemos[index].state;
+            demoTitle.textContent = crystalDemos[index].title;
+            demoDesc.textContent = crystalDemos[index].description;
+
+            // Actualizar dots
+            dots.forEach((dot, i) => {
+                dot.classList.toggle('active', i === index);
+            });
+        }
+
+        function nextCrystalDemo() {
+            const nextIndex = (currentCrystalDemo + 1) % crystalDemos.length;
+            changeCrystalDemo(nextIndex);
+        }
+
+        function prevCrystalDemo() {
+            const prevIndex = (currentCrystalDemo - 1 + crystalDemos.length) % crystalDemos.length;
+            changeCrystalDemo(prevIndex);
+        }
+
+        function openTechModal() {
+            document.getElementById('techModal').style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeTechModal() {
+            document.getElementById('techModal').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        // Mobile menu
+        document.getElementById('mobile-menu-open').addEventListener('click', function () {
+            document.getElementById('mobile-menu').classList.add('active');
+        });
+
+        document.getElementById('mobile-menu-close').addEventListener('click', function () {
+            document.getElementById('mobile-menu').classList.remove('active');
+        });
+
+        // Cerrar menú móvil al hacer clic en enlace
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', function () {
+                document.getElementById('mobile-menu').classList.remove('active');
+            });
+        });
+
+        // Cerrar modales al hacer clic fuera
+        document.getElementById('galleryModal').addEventListener('click', function (event) {
+            if (event.target === this) {
+                closeModal();
+            }
+        });
+
+        document.getElementById('techModal').addEventListener('click', function (event) {
+            if (event.target === this) {
+                closeTechModal();
+            }
+        });
+
+        // Navegación con teclado
+        document.addEventListener('keydown', function (event) {
+            if (document.getElementById('galleryModal').style.display === 'block') {
+                if (event.key === 'ArrowRight') nextSlide();
+                if (event.key === 'ArrowLeft') prevSlide();
+                if (event.key === 'Escape') closeModal();
+            }
+            if (document.getElementById('techModal').style.display === 'block') {
+                if (event.key === 'Escape') closeTechModal();
+            }
+            if (document.getElementById('specsModal').style.display === 'block') {
+                if (event.key === 'Escape') closeSpecsModal();
+            }
+        });
+
+        // Smooth scroll para enlaces internos
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (event) {
+                event.preventDefault();
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    const offset = 80;
+                    const targetPosition = targetElement.getBoundingClientRect().top + window.pageYOffset - offset;
+
+                    window.scrollTo({
+                        top: targetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Event Listeners CrystalBlink
+        document.addEventListener('DOMContentLoaded', function () {
+            // ========== INICIALIZACIÓN DE TABLAS ==========
+            const tableContainers = document.querySelectorAll('.table-container');
+            tableContainers.forEach(container => {
+                container.classList.add('collapsed');
+                container.style.maxHeight = '0';
+            });
+
+            const toggleButtons = document.querySelectorAll('.toggle-table-btn');
+            toggleButtons.forEach(button => {
+                button.classList.add('collapsed');
+            });
+
+            // ========== INICIALIZACIÓN DE BOTONES DE ESPECIFICACIONES ==========
+            const especButtons = document.querySelectorAll('button');
+            especButtons.forEach(btn => {
+                const btnText = btn.textContent || '';
+                if (btnText.toLowerCase().includes('especificaciones') ||
+                    (btnText.includes('Ver más') && btnText.includes('especificaciones'))) {
+
+                    if (!btn.classList.contains('specs-btn')) {
+                        btn.className = 'specs-btn';
+                    }
+                }
+            });
+
+            // ========== CRYSTALBLINK ==========
+            // Botón toggle CrystalBlink
+            const toggleCrystalBtn = document.getElementById('toggleCrystalBtn');
+            if (toggleCrystalBtn) {
+                toggleCrystalBtn.addEventListener('click', toggleCrystal);
+            }
+
+            // Botones carrusel CrystalBlink
+            const nextCrystalBtn = document.getElementById('nextCrystalBtn');
+            const prevCrystalBtn = document.getElementById('prevCrystalBtn');
+            if (nextCrystalBtn) nextCrystalBtn.addEventListener('click', nextCrystalDemo);
+            if (prevCrystalBtn) prevCrystalBtn.addEventListener('click', prevCrystalDemo);
+
+            // Botón modal técnico
+            const openTechModalBtn = document.getElementById('openTechModal');
+            if (openTechModalBtn) {
+                openTechModalBtn.addEventListener('click', openTechModal);
+            }
+
+            // Inicializar primera demostración
+        });
+
+        // Actualizar flechas al redimensionar ventana
+        window.addEventListener('resize', function () {
+            if (document.getElementById('galleryModal').style.display === 'block') {
+                updateArrows();
+            }
+        });
+
+        // Inicializar todas las tablas como colapsadas
+        document.addEventListener('DOMContentLoaded', function () {
+            const tableContainers = document.querySelectorAll('.table-container');
+            tableContainers.forEach(container => {
+                container.classList.add('collapsed');
+            });
+
+            const toggleButtons = document.querySelectorAll('.toggle-table-btn');
+            toggleButtons.forEach(button => {
+                button.classList.add('collapsed');
+            });
+
+            // Inicializar botones de especificaciones
+            const especButtons = document.querySelectorAll('button');
+            especButtons.forEach(btn => {
+                const btnText = btn.textContent || '';
+                if (btnText.includes('especificaciones') || btnText.includes('Especificaciones')) {
+                          if (!btn.classList.contains('specs-btn')) {
+                        btn.className = 'specs-btn';
+                        // Si no tiene evento onclick, añadirlo
+                        if (!btn.getAttribute('onclick')) {
+                            btn.addEventListener('click', function (e) {
+                                e.stopPropagation();
+                                openSpecsFromButton(this);
+                            });
+                        }
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
